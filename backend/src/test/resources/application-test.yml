@@ -1,0 +1,11 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/visions_ems_test
+      auto-index-creation: true
+
+app:
+  seed:
+    enabled: false
+  rate-limit:
+    auth-requests-per-minute: 50

@@ -1,0 +1,43 @@
+server:
+  port: ${SERVER_PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,text/csv,text/plain,application/xml
+    min-response-size: 1024
+
+spring:
+  application:
+    name: visions-ems-backend
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/visions_ems}
+      auto-index-creation: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:VisionsGlobalEmpowermentIndia2026SecureDevelopmentJwtSecretKeyMustBeLongEnough256Bits}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  rate-limit:
+    auth-requests-per-minute: ${AUTH_RATE_LIMIT_PER_MIN:20}
+  seed:
+    enabled: ${SEED_ENABLED:true}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    org.visions.ems: INFO
+    org.springframework.security: WARN
